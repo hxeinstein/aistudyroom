@@ -629,6 +629,7 @@ body.in-wrestle .actionbar, body.in-wrestle .interact-btn, body.in-wrestle .joy,
 .dw-tools button, .dw-stamps button { border: 2px solid #EADBC2; background: #fff; border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--brown); display: inline-flex; align-items: center; justify-content: center; min-width: 38px; }
 .dw-tools button.on, .dw-stamps button.on { border-color: var(--green); background: var(--mint); }
 .dw-tools i { display: block; border-radius: 50%; background: #5A4636; }
+.dw-tools .dw-er { gap: 3px; padding-left: 6px; } .dw-tools .dw-er svg { display: block; }
 .dw-label { text-align: center; font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 6px; }
 
 /* ✏️ 3D로 칠하기 */
