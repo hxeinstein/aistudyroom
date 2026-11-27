@@ -50,7 +50,7 @@ export function openDrawer({ openModal, closeModal, toast, onSave, onCancel, out
     <div class="dw-row dw-pens">${PENS.map((c, i) => `<button type="button" data-p="${i}" class="${i === pen ? 'on' : ''}" style="background:${c}" aria-label="${i === PENS.length - 1 ? '살색' : '색'}"></button>`).join('')}</div>
     <div class="dw-row dw-tools">
       ${WIDTHS.map((w, i) => `<button type="button" data-w="${i}" class="${i === width ? 'on' : ''}"><i style="width:${5 + w}px;height:${5 + w}px"></i></button>`).join('')}
-      <button type="button" id="dwErase" class="dw-er" title="지우개 (한 번에 그은 선을 통째로 지워요)">${ERASER_SVG} 지우개</button><button type="button" id="dwUndo">↩ 되돌리기</button><button type="button" id="dwClear">🗑️</button>
+      <button type="button" id="dwErase" class="dw-er" title="지우개 (한 번에 그은 선을 통째로 지워요)" aria-label="지우개">${ERASER_SVG}</button><button type="button" id="dwUndo">↩ 되돌리기</button><button type="button" id="dwClear">🗑️</button>
     </div>
     <div class="dw-label">얼굴 스티커 (얼굴 앞에 찍혀요)</div>
     <div class="dw-row dw-stamps">${Object.entries(STAMPS).map(([k, s]) => `<button type="button" data-s="${k}">${esc(s.name)}</button>`).join('')}</div>
