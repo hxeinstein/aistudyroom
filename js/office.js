@@ -670,8 +670,13 @@ export async function callStudent(uid, nick, animal) {
 
 /** 학생: 선생님이 건 대화 받기 */
 const pendingCalls = [];
+let callTimes = [];
 export async function receiveCalls(calls) {
   for (const c of calls) {
+    // 장난으로 가짜 호출을 잔뜩 보내도 서버 확인은 1분에 6번까지만 (챗봇 하루 사용량이 닳지 않게)
+    callTimes = callTimes.filter((t) => Date.now() - t < 60000);
+    if (callTimes.length >= 6) continue;
+    callTimes.push(Date.now());
     // 서버에서 '선생님이 건 대화'가 맞는지 먼저 확인 (친구가 장난으로 보낸 가짜는 무시)
     let r = null;
     try { r = await api({ action: 'office.sync', conv: c.conv, key: c.key, since: 0 }); } catch (e) { continue; }

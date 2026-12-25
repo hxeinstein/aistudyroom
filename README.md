@@ -59,7 +59,7 @@
 ### 교과 추가하기 (`과목` 탭, 다시 배포할 필요 없음)
 | A 사용 | B 교과 이름 | C 연결 낱말 | D 교과서 탭 이름 | E 프롬프트 | F 첫 인사 | G 수업 코드 | H 챗봇 | I 담당 선생님 |
 |---|---|---|---|---|---|---|---|---|
-| ☑ | 역학과 에너지 | 과학, 물리, 역학 | 교과서 | (비우면 `프롬프트` 탭 A1) | (비우면 기본 인사) | NY2026 | 뭉치 박사 | 김과학 |
+| ☑ | 역학과 에너지 | 과학, 물리, 역학 | 교과서 | (비우면 `프롬프트` 탭 A1) | (비우면 기본 인사) | (선생님이 정한 코드) | 뭉치 박사 | 김과학 |
 | ☑ | 생활과 윤리 | 도덕, 윤리 | (비움: 교과서 없이) | 너는 도덕 힌트 코치야… | 어떤 도덕 고민이 있니? | | 도덕후 | |
 
 1. 교과서 탭을 새로 만들고 기존 `교과서` 탭과 같은 열(**쪽, 대단원, 소단원, 내용**)로 채웁니다.
@@ -158,9 +158,9 @@ PDF 장 번호와 인쇄된 쪽 번호의 차이를 맞추고, 목차를 "시작
 5. 초대코드가 더 필요하면 시트 메뉴 **🐾 독서실 → 교사 초대코드 만들기**. 권한을 빼려면 `교사` 탭의 '사용' 체크 해제.
 
 ## Firebase 보안 규칙
-Realtime Database → 규칙에 그대로 넣어요. 학생은 자기 정보만 쓸 수 있고, 남이 앉은 자리는 빼앗을 수 없어요. `faces`는 ✏️ 내가 그린 얼굴(자기 것만 쓰기, PNG 100KB 미만).
+Realtime Database → 규칙에 그대로 넣어요. 학생은 자기 정보만 쓸 수 있고, 남이 앉은 자리는 빼앗을 수 없어요. `calls`(선생님이 말 걸기)는 새로 보내기만 되고, 남의 것을 지우거나 고칠 수 없어요. (2026-12-25에 바뀜 — 예전 규칙을 쓰고 있으면 다시 붙여 넣어 주세요.) `faces`는 ✏️ 내가 그린 얼굴(자기 것만 쓰기, PNG 100KB 미만).
 ```json
-{"rules":{"rooms":{"$room":{"players":{".read":"auth != null","$uid":{".write":"auth != null && auth.uid === $uid",".validate":"!newData.exists() || (newData.child('n').isString() && newData.child('n').val().length <= 12)"}},"seats":{".read":"auth != null","$seat":{".write":"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid && !newData.exists()) || (data.exists() && !root.child('rooms').child($room).child('players').child(data.val()).exists() && newData.val() === auth.uid))"}},"calls":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null","$id":{".validate":"!newData.exists() || (newData.child('conv').isString() && newData.child('key').isString())"}}},"fx":{".read":"auth != null","$id":{".write":"auth != null",".validate":"!newData.exists() || (newData.child('e').isString() && newData.child('e').val().length <= 4 && newData.child('to').isString())"}}}},"faces":{"$uid":{".read":"auth != null",".write":"auth != null && auth.uid === $uid",".validate":"!newData.exists() || (newData.child('img').isString() && newData.child('img').val().beginsWith('data:image/png;base64,') && newData.child('img').val().length < 100000)"}}}}
+{"rules":{"rooms":{"$room":{"players":{".read":"auth != null","$uid":{".write":"auth != null && auth.uid === $uid",".validate":"!newData.exists() || (newData.child('n').isString() && newData.child('n').val().length <= 12)"}},"seats":{".read":"auth != null","$seat":{".write":"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid && !newData.exists()) || (data.exists() && !root.child('rooms').child($room).child('players').child(data.val()).exists() && newData.val() === auth.uid))"}},"calls":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid && !newData.exists()","$id":{".write":"auth != null && ((!data.exists() && newData.exists()) || (auth.uid === $uid && !newData.exists()))",".validate":"newData.child('conv').isString() && newData.child('conv').val().length <= 64 && newData.child('key').isString() && newData.child('key').val().length <= 64","$k":{".validate":"($k === 'conv' || $k === 'key' || $k === 'name' || $k === 'id') && newData.isString() && newData.val().length <= 64"}}}},"fx":{".read":"auth != null","$id":{".write":"auth != null",".validate":"!newData.exists() || (newData.child('e').isString() && newData.child('e').val().length <= 4 && newData.child('to').isString())"}}}},"faces":{"$uid":{".read":"auth != null",".write":"auth != null && auth.uid === $uid",".validate":"!newData.exists() || (newData.child('img').isString() && newData.child('img').val().beginsWith('data:image/png;base64,') && newData.child('img').val().length < 100000)"}}}}
 ```
 
 ## 실행

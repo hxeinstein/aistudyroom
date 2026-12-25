@@ -360,6 +360,8 @@ async function claimNick() {
 const pick = (a) => a[(Math.random() * a.length) | 0];
 function randomName() { return `${pick(NAME_A)} ${pick(NAME_B)}`; }
 
+// 만든 사람 표시 (처음 화면 · 설정 맨 아래)
+const MADE = '<p class="hint center made">만든 사람 과하개쌤 · Instagram @too.much.science</p>';
 function openOnboarding() {
   const animal = pick(S.ANIMALS).id;
   const name = randomName();
@@ -375,7 +377,8 @@ function openOnboarding() {
       <div><small>오늘부터 나는</small><strong id="obName">${esc(name)}</strong><span>${a.name} · ${a.trait}</span></div>
     </div>
     <div class="foot"><button class="btn primary" id="obGo">입장하기 🚪</button></div>
-    <p class="hint center">닉네임은 자동으로 정해지고 바꿀 수 없어요. 캐릭터는 ⚙️ 설정에서 바꿀 수 있어요.<br/>기록은 이 기기에만 저장돼요.</p>`, { dismiss: false });
+    <p class="hint center">닉네임은 자동으로 정해지고 바꿀 수 없어요. 캐릭터는 ⚙️ 설정에서 바꿀 수 있어요.<br/>플래너 기록은 이 기기에만 저장되고, 순위에는 닉네임과 공부 시간만 올라가요.</p>
+    ${MADE}`, { dismiss: false });
   m.querySelector('#obGo').onclick = () => {
     closeModal();
     toast('빈 책상을 눌러 앉거나 🪑 버튼을 눌러보세요');
@@ -676,7 +679,8 @@ function openSettings() {
       <button class="btn primary" id="sSave">저장</button>
     </div>
     <p class="hint">조작: 바닥을 눌러 이동 · 책상을 눌러 앉기 · 좌우로 끌어 시점 회전 · PC는 WASD/방향키</p>
-    <button class="btn ghost block" id="sLeave" type="button" style="margin-top:6px">🚪 이 기기에서 나가기 <small>(공용 태블릿이면)</small></button>`);
+    <button class="btn ghost block" id="sLeave" type="button" style="margin-top:6px">🚪 이 기기에서 나가기 <small>(공용 태블릿이면)</small></button>
+    ${MADE}`);
   bindAnimalPicker(m, (a) => (animal = a));
   m.querySelector('#sClose').onclick = closeModal;
   m.querySelector('#sSubjects').onclick = () => openSubjects();
